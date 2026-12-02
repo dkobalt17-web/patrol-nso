@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная — Ночной патруль Новосибирской области</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Логотип" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="brand-fallback">НП</div>
+        <div>
+          <div class="brand-title">Ночной патруль</div>
+          <div class="brand-subtitle">Новосибирская область</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu">
+        <a href="index.html" class="active">Главная</a>
+        <a href="rules.html">Общие правила</a>
+        <a href="map.html">Настройки MS и ID карты</a>
+        <a href="situations.html">Ситуации и памятки</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-btn" id="themeToggle" type="button">🌙 Ночь</button>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Ночной патруль Новосибирской области</h1>
+      <p>Информационный справочник и база памяток для экипажей на выезде.</p>
+    </div>
+
+    <section class="card card-accent">
+      <h2>О проекте</h2>
+      <p>
+        Ночной патруль – федеральный проект, призванный оперативно отреагировать и возможно предупредить несчастный случай (а в дальнейшем и поиск), оказать помощь людям, оказавшимся в мороз на улице.
+      </p>
+      <p>
+        Экипажи выезжают на патруль <strong>с 23:00</strong> при температуре окружающей среды <strong>-25 и ниже</strong>, улицы пустеют и одинокого человека можно легко заметить.
+      </p>
+      <p style="color: var(--orange); font-weight: 600;">
+        Надеемся, что данная памятка поможет вам быстро сориентироваться на патруле.
+      </p>
+    </section>
+
+    <div class="grid-cards">
+      <a href="rules.html" class="nav-card">
+        <span class="nav-card-tag">Регламент</span>
+        <h3>Общие правила</h3>
+        <p>Комплект с собой, форма регистрации, безопасность экипажа и правила на маршруте.</p>
+      </a>
+
+      <a href="map.html" class="nav-card">
+        <span class="nav-card-tag">Навигация</span>
+        <h3>Настройки MS и ID карты</h3>
+        <p>Установка приложения (Android / iOS), разрешения, настройка и ID групповой карты.</p>
+      </a>
+
+      <a href="situations.html" class="nav-card">
+        <span class="nav-card-tag">Памятки</span>
+        <h3>Поведение в различных ситуациях</h3>
+        <p>Алгоритмы: ребёнок, сидячий/лежачий, пожилой/инвалид, человек в АО и прочие ситуации.</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Ночной патруль Новосибирской области • Справочный портал (только для чтения)
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

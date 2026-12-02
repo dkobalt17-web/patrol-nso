@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Общие правила — Ночной патруль Новосибирской области</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Логотип" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="brand-fallback">НП</div>
+        <div>
+          <div class="brand-title">Ночной патруль</div>
+          <div class="brand-subtitle">Новосибирская область</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu">
+        <a href="index.html">Главная</a>
+        <a href="rules.html" class="active">Общие правила</a>
+        <a href="map.html">Настройки MS и ID карты</a>
+        <a href="situations.html">Ситуации и памятки</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-btn" id="themeToggle" type="button">🌙 Ночь</button>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Общие правила</h1>
+      <p>Подготовка к выезду, форма регистрации, безопасность и порядок работы на маршруте.</p>
+    </div>
+
+    <section class="card card-accent">
+      <h2>Комплект, необходимый с собой</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+        Отмечайте пункты галочками при сборах на выезд:
+      </p>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>СИЗ (медицинские перчатки)</span></label></li>
+        <li><label><input type="checkbox"><span>Документ, удостоверяющий личность (паспорт, права)</span></label></li>
+        <li><label><input type="checkbox"><span>Блокнот, карандаш (на холоде лучше пишет)</span></label></li>
+        <li><label><input type="checkbox"><span>Фонарь, два заряженных аккумулятора к нему</span></label></li>
+        <li><label><input type="checkbox"><span>Полностью заряженный телефон, зарядка, пауэрбанк</span></label></li>
+        <li><label><input type="checkbox"><span>Авто обязательно должен быть заправлен с запасом</span></label></li>
+        <li><label><input type="checkbox"><span>Термос с горячим питьем (для себя), термос с горячей водой, чайные пакетики, пакетики с сахаром, одноразовые стаканчики</span></label></li>
+        <li><label><input type="checkbox"><span>1 литр воды</span></label></li>
+        <li><label><input type="checkbox"><span>Плед и/или термоодеяло</span></label></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Форма регистрации на патруль</h2>
+      <div id="regTemplate" class="template-box">
+        Готов авто/Пеший, ваш район<br>
+        Фамилия Имя (...Позывной при наличии), ваш номер телефона<br>
+        (...Сведения об авто, если вы водитель. Гос номер полностью, цвет, марка)<br>
+        Патруль до ...<br>
+        Зона ... (перечисление всех зон, в которые готовы выехать)
+      </div>
+      <button class="btn" id="copyRegBtn" type="button">Скопировать форму</button>
+    </section>
+
+    <div class="alert-danger" style="text-align: center; font-size: 1.05rem;">
+      ⚠️ Выезд на патруль в состоянии АО или похмелья строго запрещен!
+    </div>
+
+    <section class="card" style="border-left: 5px solid var(--orange);">
+      <h2>Безопасность экипажа и связь с ОД (важно при любых обстоятельствах)</h2>
+      <div class="alert-warning" style="margin-top: 0; margin-bottom: 14px; font-weight: 700;">
+        В первую очередь важна безопасность ваша и вашего экипажа. Мы не увеличиваем количество пострадавших!
+      </div>
+      <ul class="styled-list">
+        <li>
+          <strong>Не сажайте в машину агрессивных и подозрительных людей.</strong> Держитесь на безопасном расстоянии, в особенности, если агрессия проявляется с начала общения. Либо вообще не выходите из машины.
+        </li>
+        <li>
+          <strong>Не ищите и не пытайтесь достать вещи в карманах или сумках</strong> — лучше, чтобы человек делал это самостоятельно.
+        </li>
+        <li>
+          <strong>По любым спорным вопросам обращайтесь к дежурному ночного патруля.</strong> Всегда кто-то из экипажа должен быть на связи с ОД, чётко знать номер своей зоны (номер своего патруля). Сообщайте о любых остановках.
+        </li>
+        <li>
+          Если вы встречаете во время патрулирования <strong>дезориентированного человека</strong>, обязательно сообщите ОД для передачи в инфогруппу. Далее начинается обратный поиск.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Общие правила на маршруте</h2>
+      <ol class="styled-list">
+        <li>Перед выездом на маршрут не забудьте включить <strong>запись трека</strong>.</li>
+        <li>Обязательно сообщайте дежурному патруля о выезде на маршрут, будьте на связи. По окончании маршрута старший экипажа предоставляет дежурному патруля <strong>отчет и трек</strong>.</li>
+        <li>Группа патруля состоит из <strong>3 человек</strong>, где обязательно есть <strong>парень и девушка</strong>. Группы осматривают улицы, остановки, дворовые территории. Рекомендованная скорость авто <strong>30–40 км/ч</strong>.</li>
+        <li>Замерзшие водоемы осматриваются с береговой линии или с мостов. Если вы заметили на льду людей – <strong>вызывайте спасателей</strong>.</li>
+        <li>Если сажаете человека в авто, то обязательно располагаете его <strong>на заднее место по диагонали от водителя!</strong></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Ночной патруль Новосибирской области • Справочный портал (только для чтения)
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

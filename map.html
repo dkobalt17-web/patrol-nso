@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки MS и ID карты — Ночной патруль Новосибирской области</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Логотип" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="brand-fallback">НП</div>
+        <div>
+          <div class="brand-title">Ночной патруль</div>
+          <div class="brand-subtitle">Новосибирская область</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu">
+        <a href="index.html">Главная</a>
+        <a href="rules.html">Общие правила</a>
+        <a href="map.html" class="active">Настройки MS и ID карты</a>
+        <a href="situations.html">Ситуации и памятки</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-btn" id="themeToggle" type="button">🌙 Ночь</button>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Настройки MS и ID карты</h1>
+      <p>Для начала нужно установить сервис MS Map Service и подключиться к групповой карте.</p>
+    </div>
+
+    <section class="card card-accent">
+      <h2>ID групповой карты</h2>
+      <div class="map-id-box">
+        <span class="map-id-value" id="mapIdText">9acbc7f8-4740-49c2-980f-6f469fdfe8cb</span>
+        <button class="btn" id="copyIdBtn" type="button">Скопировать ID</button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="#android-setup" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.88rem;">Установка Android</a>
+        <a href="#ios-setup" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.88rem;">Установка iOS</a>
+        <a href="#app-config" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.88rem;">Дальнейшая настройка</a>
+      </div>
+    </section>
+
+    <section class="card" id="android-setup">
+      <h2>Установка Android</h2>
+      <p style="margin-bottom: 14px;">
+        <a href="https://www.rustore.ru/catalog/app/info.chepil.lams" target="_blank" rel="noopener noreferrer" class="btn">
+          Скачать MS Maps Service в RuStore ↗
+        </a>
+      </p>
+      <p>
+        Откройте карточку <strong>MS Maps Service</strong> в RuStore и установите приложение. Если RuStore ещё нет на телефоне, магазин предложит установить себя первым.
+      </p>
+      <p>
+        При первом запуске прочитайте пользовательское соглашение и политику конфиденциальности. Отметьте принятие, иначе текст будет показываться снова.
+      </p>
+      <div class="alert-warning">
+        <strong>Выдайте разрешения:</strong> на вкладке треков появится панель «Необходимы разрешения». Пройдите пункты по очереди:
+        <ul class="styled-list" style="margin-top: 8px;">
+          <li><strong>Геолокация</strong> — точное местоположение и доступ всегда (в любом режиме), иначе фон не пишется.</li>
+          <li><strong>Питание</strong> — исключите приложение из оптимизации батареи.</li>
+          <li><strong>Автозагрузка</strong> — разрешите автозапуск, если производитель телефона это требует.</li>
+          <li><strong>Уведомления</strong> — нужны для постоянной плашки «идёт запись трека».</li>
+        </ul>
+        <p style="margin-top: 10px; font-size: 0.92rem;">
+          Кнопку «×» на панели разрешений можно закрыть только если вы сознательно откладываете настройку. <strong>Для дежурства все пункты должны быть зелёными.</strong>
+        </p>
+      </div>
+      <p style="margin-top: 12px;">
+        Если на экране появляется «Геолокация отключена», включите службы геолокации в настройках телефона.
+      </p>
+    </section>
+
+    <section class="card" id="ios-setup">
+      <h2>Установка iOS</h2>
+      <p style="margin-bottom: 14px;">
+        <a href="https://apps.apple.com/ru/app/ms-maps-service/id1518874237" target="_blank" rel="noopener noreferrer" class="btn">
+          Скачать MS Maps Service в App Store ↗
+        </a>
+      </p>
+      <p>Откройте <strong>MS Maps Service</strong> в App Store и нажмите «Установить».</p>
+      <p>
+        При запросе системы выберите доступ к геопозиции <strong>«Всегда»</strong>. Если выбран только «При использовании», запись прервётся при блокировке экрана. Позже это можно изменить: <em>Настройки iOS → MS Maps Service → Геопозиция → Всегда</em>. Включите также <strong>«Точная геопозиция»</strong>.
+      </p>
+      <p>Подтвердите пользовательское соглашение и политику. Снимите повторный показ, если текст больше не нужен при каждом запуске.</p>
+    </section>
+
+    <section class="card" id="app-config">
+      <h2>Дальнейшая настройка</h2>
+      <ol class="styled-list">
+        <li>Перейдите во вкладку с <strong>шестерёнкой</strong>.</li>
+        <li><strong>ID пользователя</strong> — только из приложения: <em>Настройки → «Запрос ID» → Яндекс → «Вернуть ID в приложение»</em>. Поле не трогаем.</li>
+        <li><strong>ID групповой карты:</strong> <code>9acbc7f8-4740-49c2-980f-6f469fdfe8cb</code> (скопируйте кнопкой вверху страницы).</li>
+        <li><strong>Текст на маркере карты</strong> — не заполняется.</li>
+        <li>
+          <strong>Имя на карте (позывной):</strong> заполняется имя и фамилия или позывной.
+          <div class="alert-warning">
+            <strong>ВНИМАНИЕ!</strong> Позывной вписывается только в том случае, если у вас есть одобренный регионом позывной. Подробнее у старших товарищей. Если не понятно, что такое позывной в отряде – пишем имя и фамилию.
+          </div>
+        </li>
+        <li>Заполняем <strong>номер вашего телефона</strong>.</li>
+        <li>Остальное не заполняется, внизу <strong>сохраняем настройки</strong>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Ночной патруль Новосибирской области • Справочный портал (только для чтения)
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

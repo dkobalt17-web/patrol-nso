@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ситуации и памятки — Ночной патруль Новосибирской области</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Логотип" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="brand-fallback">НП</div>
+        <div>
+          <div class="brand-title">Ночной патруль</div>
+          <div class="brand-subtitle">Новосибирская область</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu">
+        <a href="index.html">Главная</a>
+        <a href="rules.html">Общие правила</a>
+        <a href="map.html">Настройки MS и ID карты</a>
+        <a href="situations.html" class="active">Ситуации и памятки</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-btn" id="themeToggle" type="button">🌙 Ночь</button>
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Поведение в различных ситуациях</h1>
+      <p>Выберите категорию или введите ключевое слово — нужная памятка откроется автоматически.</p>
+    </div>
+
+    <div class="tools-bar">
+      <input type="text" id="memoSearch" class="search-input" placeholder="Поиск по памяткам (например: скорая, полиция, ОД, машина, чай)...">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all" type="button">Все ситуации</button>
+        <button class="filter-btn" data-filter="child" type="button">Ребёнок</button>
+        <button class="filter-btn" data-filter="lying" type="button">Сидячий / лежачий</button>
+        <button class="filter-btn" data-filter="elderly" type="button">Пожилой / инвалид</button>
+        <button class="filter-btn" data-filter="ao" type="button">Человек в АО</button>
+        <button class="filter-btn" data-filter="other" type="button">Прочие ситуации</button>
+      </div>
+    </div>
+
+    <!-- Закреплённый блок безопасности (всегда доступен при любом фильтре) -->
+    <div class="accordion-item accordion-pinned">
+      <button class="accordion-header" type="button">
+        <span>⚠️ Важно при любых обстоятельствах: безопасность экипажа и связь с ОД</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="alert-warning" style="margin-top: 0; margin-bottom: 12px; font-weight: 700;">
+          В первую очередь важна безопасность ваша и вашего экипажа. Мы не увеличиваем количество пострадавших!
+        </div>
+        <ul class="styled-list">
+          <li>Не сажайте в машину агрессивных и подозрительных людей. Держитесь на безопасном расстоянии, в особенности, если агрессия проявляется с начала общения. Либо вообще не выходите из машины.</li>
+          <li>Не ищите и не пытайтесь достать вещи в карманах или сумках, лучше, чтобы человек делал это самостоятельно.</li>
+          <li>По любым спорным вопросам обращайтесь к дежурному ночного патруля. Всегда кто-то из экипажа должен быть на связи с ОД, чётко знать номер своей зоны (номер своего патруля). Сообщайте о любых остановках.</li>
+          <li>Если вы встречаете во время патрулирования дезориентированного человека, обязательно сообщите ОД для передачи в инфогруппу. Далее начинается обратный поиск.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="emptySearchMsg" class="card" style="display: none;">
+      По вашему запросу памятки не найдены.
+    </div>
+
+    <!-- 1. Ребёнок -->
+    <section class="situation-block" data-category="child">
+      <h2 class="situation-title">1. Если встретили ребёнка</h2>
+      <div class="alert-danger">
+        Ребёнок в тёмное время суток не должен находиться на улице без сопровождения! • НЕ ТРОГАЕМ РЕБЁНКА РУКАМИ
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Если ребёнок идёт на контакт: фиксация и опрос (чек-лист)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Если встретили ребёнка, ведите <strong>аудио- или видеофиксацию</strong> по возможности. Уточните:</p>
+          <ul class="checklist">
+            <li><label><input type="checkbox"><span>Куда идёт</span></label></li>
+            <li><label><input type="checkbox"><span>Знает / помнит ли адрес проживания</span></label></li>
+            <li><label><input type="checkbox"><span>Может ли назвать данные о себе (ФИО, дату рождения)</span></label></li>
+            <li><label><input type="checkbox"><span>Есть ли с собой телефон, знает ли контакты родных, в курсе ли они, где он</span></label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Дальнейшие действия: ОД, родные, службы и приглашение в авто</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <ul class="styled-list">
+            <li>Сообщаем данные для <strong>ОД</strong>. Делаем фото по возможности.</li>
+            <li>Пытаемся созвониться с родственниками, чтобы они забрали ребёнка.</li>
+            <li>Если не удаётся — вызываем <strong>полицию</strong> и остаёмся на месте.</li>
+            <li>Если у ребёнка переохлаждение или травма — вызываем <strong>скорую</strong>.</li>
+            <li><strong>Машина:</strong> можете пригласить в машину, если предварительно сообщили об этом полиции и ведёте фото/видеофиксацию процесса предложения и согласия. <strong>Двери не блокируем.</strong></li>
+          </ul>
+          <div class="alert-danger" style="margin-top: 12px; margin-bottom: 0;">НЕ ТРОГАЕМ РЕБЁНКА РУКАМИ</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Если ребёнок не идёт на контакт / убегает / боится</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <ul class="styled-list">
+            <li>Делаем фото или видео, сообщаем приметы <strong>ОД</strong>.</li>
+            <li>Узнаём, не числится ли пропавшим.</li>
+            <li>Ведём незаметно до тех пор, пока не получим дальнейших распоряжений от ОД.</li>
+          </ul>
+          <div class="alert-danger" style="margin-top: 12px; margin-bottom: 0;">НЕ ТРОГАЕМ РЕБЁНКА РУКАМИ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Сидячий или лежачий -->
+    <section class="situation-block" data-category="lying">
+      <h2 class="situation-title">2. Если встретили сидячего или лежачего</h2>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Первичный подход и проверка реакции</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Остановитесь, попытайтесь привлечь его внимание сигналом, обратитесь к нему через окно.</p>
+          <p>Аккуратно подойдите, позовите, потрясите за плечо — нужно понять, реагирует ли человек на речь.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Если человек в сознании (чек-лист действий)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <ul class="checklist">
+            <li><label><input type="checkbox"><span>Опросите: ФИО, возраст, адрес, что случилось</span></label></li>
+            <li><label><input type="checkbox"><span>Узнайте контакты родных, сообщите дежурному патруля, вызовите скорую</span></label></li>
+            <li><label><input type="checkbox"><span>Укройте человека пледом / термоодеялом</span></label></li>
+            <li><label><input type="checkbox"><span>Дождитесь приезда бригады СМП, запишите номер</span></label></li>
+            <li><label><input type="checkbox"><span>Если скорая не нужна и вы вызвали родных — дождитесь и попросите отзвониться по приезду домой</span></label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Если человек без сознания</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="alert-danger">Не передвигайте его, не меняйте положения его тела!</div>
+          <p>Звоните <strong>112</strong>, сообщите дежурному патруля.</p>
+          <p>Дождитесь скорую, запишите номер бригады СМП и куда повезут.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Травмы, кровь, поза эмбриона, покрыт снегом</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Звоните <strong>112</strong> (вызывайте как на живого человека), <strong>не пытайтесь помочь сами</strong> — возможно, человек ещё жив.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Лежит лицом в снег / травмы, не совместимые с жизнью</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Вызывайте <strong>полицию</strong>, сообщите дежурному патруля.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Пожилой или инвалид -->
+    <section class="situation-block" data-category="elderly">
+      <h2 class="situation-title">3. Если встретили пожилого или инвалида</h2>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Первичный опрос — чёткие и прямые вопросы (чек-лист)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Задаём чёткие и прямые вопросы:</p>
+          <ul class="checklist">
+            <li><label><input type="checkbox"><span>ФИО, возраст, адрес</span></label></li>
+            <li><label><input type="checkbox"><span>Почему так поздно оказались на улице</span></label></li>
+            <li><label><input type="checkbox"><span>Знает ли, как связаться с родными</span></label></li>
+          </ul>
+          <p>Если человек отвечает, принимаем решение о том, как быстрее помочь добраться до дома.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Если человек дезориентирован — дополнительные вопросы</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p><strong>Признаки:</strong> одет не по погоде, растерян, не отвечает на простые вопросы, поведение отличается от общепринятого.</p>
+          <p>Задайте больше вопросов:</p>
+          <ul class="checklist">
+            <li><label><input type="checkbox"><span>В каком городе находится?</span></label></li>
+            <li><label><input type="checkbox"><span>Какое сегодня число?</span></label></li>
+            <li><label><input type="checkbox"><span>Попросите назвать время по часам (при наличии наручных)</span></label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Действия: ОД, службы и ожидание</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Сообщаем информацию <strong>ОД</strong>, вызываем <strong>полицию</strong>, <strong>скорую</strong> (если нужна медпомощь).</p>
+          <p>Пока ждём: можно пригласить в машину, предложить <strong>чай без сахара или воду</strong>, сделать фото, записать данные.</p>
+          <p><strong>Обязательно записываем, куда повезли, и передаём ОД.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Человек в АО -->
+    <section class="situation-block" data-category="ao">
+      <h2 class="situation-title">4. Если встретили человека в АО</h2>
+      <div class="alert-danger">⚠️ В МАШИНУ НИ В КОЕМ СЛУЧАЕ НЕ САДИМ!</div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Идёт пошатываясь, но самостоятельно (чек-лист)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <ul class="checklist">
+            <li><label><input type="checkbox"><span>Притормозили</span></label></li>
+            <li><label><input type="checkbox"><span>Оценили, что человек идёт сам, взрослый (не пожилой)</span></label></li>
+            <li><label><input type="checkbox"><span>Узнали, требуется ли помощь</span></label></li>
+            <li><label><input type="checkbox"><span>Зафиксировали точку, сфотографировали из авто</span></label></li>
+            <li><label><input type="checkbox"><span>Сообщили дежурному патруля, едем дальше</span></label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Шатается, чуть не падает, выходит на проезжую часть (чек-лист)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <ul class="checklist">
+            <li><label><input type="checkbox"><span>Зафиксировали точку</span></label></li>
+            <li><label><input type="checkbox"><span>Записали приметы</span></label></li>
+            <li><label><input type="checkbox"><span>Вызвали полицию</span></label></li>
+            <li><label><input type="checkbox"><span>Сообщили дежурному патруля</span></label></li>
+            <li><label><input type="checkbox"><span>Дождались полицию, едем дальше</span></label></li>
+          </ul>
+          <div class="alert-danger" style="margin-top: 10px; margin-bottom: 0;">В МАШИНУ НИ В КОЕМ СЛУЧАЕ НЕ САДИМ!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Прочие ситуации -->
+    <section class="situation-block" data-category="other">
+      <h2 class="situation-title">5. Прочие ситуации</h2>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Человек здоров на остановке, не может уехать (сел телефон, нет денег и т.д.)</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Узнаём контакты родных, помогаем связаться, в крайнем случае довозим до дома.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" type="button">
+          <span>Человек в адекватном состоянии у незаведённого авто</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Опрашиваем, требуется ли помощь, можете ли помочь завести или вызвать помощь.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Ночной патруль Новосибирской области • Справочный портал (только для чтения)
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
